@@ -1,0 +1,32 @@
+<h1>Total order price: {{ totalOrderPrice }}</h1>
+<h2>Selected Category is :{{ selectedCategoryId }}</h2>
+
+<div class="mb-3">
+  <label for="" class="form-label">Category</label>
+  <select
+    class="form-select form-select-lg"
+    aria-label="Default select example"
+    [(ngModel)]="selectedCategoryId"
+  >
+    <option *ngFor="let cat of categories" [value]="cat.id">
+      {{ cat.name }}
+    </option>
+  </select>
+</div>
+
+<button class="btn btn-primary mb-4" (click)="change()">change to Tablet  </button>
+
+<div class="row row-cols-1 row-cols-md-4 g-4">
+  <div class="col" *ngFor="let prd of products">
+    <div class="card">
+      <img [src]="prd.imgUrl" class="card-img-top" alt="..." />
+      <div class="card-body">
+        <h5 class="card-title">{{ prd.name }}</h5>
+        <p class="card-text">Price: {{ prd.price }}</p>
+        <p class="card-text">Quantity: {{ prd.quantity }}</p>
+        <input type="name" #countInput />
+        <button class="btn btn-success" (click)="buy(countInput.value, prd.price)">buy</button>
+      </div>
+    </div>
+  </div>
+</div>
