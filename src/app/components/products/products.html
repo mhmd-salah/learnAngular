@@ -20,7 +20,7 @@
   <div class="col" *ngFor="let prd of products" [class.d-non]="prd.catId != selectedCategoryId">
     <div class="card">
       <img [src]="prd.imgUrl" class="card-img-top" alt="..." />
-      <div class="card-body">
+      <div class="card-body" [style.background-color]="prd.quantity == 0 ? 'teal' : 'white'">
         <h5 class="card-title">{{ prd.name }}</h5>
         <p class="card-text">Price: {{ prd.price }}</p>
         <p class="card-text">Quantity: {{ prd.quantity }}</p>
