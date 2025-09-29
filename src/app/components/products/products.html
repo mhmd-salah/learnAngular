@@ -14,10 +14,10 @@
   </select>
 </div>
 
-<button class="btn btn-primary mb-4" (click)="change()">change to Tablet  </button>
+<button class="btn btn-primary mb-4" (click)="change()">change to Tablet</button>
 
 <div class="row row-cols-1 row-cols-md-4 g-4">
-  <div class="col" *ngFor="let prd of products">
+  <div class="col" *ngFor="let prd of products" [class.d-non]="prd.catId != selectedCategoryId">
     <div class="card">
       <img [src]="prd.imgUrl" class="card-img-top" alt="..." />
       <div class="card-body">
@@ -30,3 +30,5 @@
     </div>
   </div>
 </div>
+
+<h2>My name is <strong>Mohamed</strong></h2>
